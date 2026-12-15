@@ -1,6 +1,12 @@
+## 1.3.2 — 15/12/2026
+
+- Se actualizan el propietario de la API, el perfil y la URL del portal a KathWare y kathware.github.io.
+- La exclusión del propio repositorio compara nombres sin distinguir mayúsculas y minúsculas.
+- La presentación y el contenido del sitio se conservan para su revisión posterior.
+
 ## Historial de Versiones GitHub Pages  
 
-**Última actualización:** 2026-10-28  
+**Última actualización:** 2026-12-15  
 ✍**Autor:** Katherine Vargas [(KathWare)](https://kathware.com.ar)  
 
 ---

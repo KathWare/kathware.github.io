@@ -93,8 +93,8 @@
   <div id="versiones" role="status" aria-live="polite">Cargando proyectos desde GitHub...</div>
 
   <script>
-    const usuarioGitHub = "dragonmoon1522";
-    const repoPrincipal = usuarioGitHub + ".github.io";
+    const usuarioGitHub = "KathWare";
+    const repoPrincipal = (usuarioGitHub + ".github.io").toLowerCase();
     let converter = null;
     function crearConversor() {
       return new showdown.Converter({
@@ -279,7 +279,7 @@
         if (!respuesta.ok) throw new Error("GitHub respondió " + respuesta.status);
         const repos = await respuesta.json();
         const visibles = repos.filter(function (repo) {
-          return !repo.private && repo.name !== repoPrincipal;
+          return !repo.private && repo.name.toLowerCase() !== repoPrincipal;
         });
         const proyectos = await Promise.all(visibles.map(cargarProyecto));
         contenedor.replaceChildren();
@@ -308,7 +308,7 @@
   <hr />
   <footer>
     <p>
-      <a href="https://github.com/dragonmoon1522" target="_blank">Ver perfil en GitHub</a> |
+      <a href="https://github.com/KathWare" target="_blank">Ver perfil en GitHub</a> |
       <a href="https://kathware.com.ar/contacto/" target="_blank">Contacto directo</a> |
       <a href="https://kathware.com.ar/normas-de-uso-y-licencias-de-kathware/" target="_blank">Normas de uso</a> |
       <a href="https://kathware.com.ar/lau/" target="_blank">Licencia de Accesibilidad Universal</a>

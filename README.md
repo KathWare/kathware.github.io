@@ -9,7 +9,7 @@
 
 Este repositorio contiene el portal público de proyectos de KathWare en GitHub Pages:
 
-[https://dragonmoon1522.github.io](https://dragonmoon1522.github.io)
+[https://kathware.github.io](https://kathware.github.io)
 
 La página principal consulta la lista pública de repositorios de GitHub y, para cada repositorio salvo este portal, presenta:
 
