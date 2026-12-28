@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Proyectos KathWare</title>
+  <!-- KWComment ESTILO: estructura, contraste y legibilidad del portal. -->
   <style>
+    /* KWComment ESTILO: límites de lectura, tipografía y colores generales. */
     body {
       font-family: Arial, sans-serif;
       max-width: 900px;
@@ -18,6 +20,7 @@
       text-align: center;
     }
 
+    /* KWComment ESTILO: presentación de las fichas de proyectos. */
     .proyecto {
       background-color: #f0f4f8;
       border-left: 5px solid #007bff;
@@ -60,12 +63,14 @@
     }
   
     .proyecto { color:#111; }
+    /* KWComment ESTILO: encabezado, estado y detalles desplegables. */
     .proyecto-header { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem; }
     .project-version { font-weight:700; margin:.65rem 0; }
     .project-status { border:1px solid #555; border-radius:999px; padding:.1rem .55rem; font-size:.9rem; }
     .project-status.archived { background:#e9e9e9; }
     .project-details { margin-top:.75rem; border:1px solid #777; border-radius:6px; padding:.5rem .75rem; background:#fff; }
     .project-details summary { cursor:pointer; font-weight:700; padding:.35rem 0; }
+    /* KWComment ESTILO: Markdown convertido, tablas, código e imágenes. */
     .markdown h1,.markdown h2,.markdown h3,.markdown h4 { text-align:left; }
     .markdown pre,.markdown table { max-width:100%; overflow:auto; }
     .markdown pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#f5f5f5; padding:.75rem; }
@@ -78,11 +83,13 @@
     .mensaje-error { color:#111; background:#fff4d1; border:2px solid #7a5600; padding:1rem; }
 
   </style>
+  <!-- KWComment DEPENDENCIAS: conversión de Markdown y saneado de HTML. -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js" defer></script>
 </head>
 <body>
 
+  <!-- KWComment INTERFAZ: introducción, enlace al blog y estado accesible de carga. -->
   <p class="enlace-blog">
     También podés visitar:  
     <a href="https://kathware.com.ar/proyectos/" target="_blank">Proyectos en el blog de KathWare</a>
@@ -93,9 +100,11 @@
   <div id="versiones" role="status" aria-live="polite">Cargando proyectos desde GitHub...</div>
 
   <script>
+    // KWComment ESTADO: organización pública y archivos de documentación reconocidos.
     const usuarioGitHub = "KathWare";
     const repoPrincipal = (usuarioGitHub + ".github.io").toLowerCase();
     let converter = null;
+    // KWComment FUNCION: inicializa las opciones de conversión de Markdown.
     function crearConversor() {
       return new showdown.Converter({
         tables: true,
@@ -108,6 +117,7 @@
     const archivosReadme = ["README.md", "readme.md", "Readme.md"];
     const archivosVersion = ["version.md", "VERSION.md", "Version.md"];
 
+    // KWComment FUNCION: busca el nombre de archivo disponible y recupera su texto.
     async function leerMarkdown(baseURL, nombres) {
       for (const nombre of nombres) {
         try {
@@ -118,11 +128,13 @@
       return null;
     }
 
+    // KWComment FUNCION: extrae una versión identificable del historial.
     function obtenerVersion(texto) {
       const coincidencia = texto.match(/\b\d+\.\d+\.\d+\b/) || texto.match(/\b\d+\.\d+\b/);
       return coincidencia ? coincidencia[0] : "";
     }
 
+    // KWComment FUNCION: sanea Markdown y resuelve enlaces, imágenes y anclas por repositorio.
     function fragmentoMarkdown(texto, repo, rama, archivo, sufijo) {
       const contenedor = document.createElement("div");
       contenedor.className = "markdown";
@@ -187,6 +199,7 @@
       return contenedor;
     }
 
+    // KWComment FUNCION: incorpora un bloque de documentación desplegable sin duplicar la ficha.
     function agregarDetalle(tarjeta, titulo, contenido, repo, rama, archivo, sufijo) {
       if (!contenido) return;
       const detalle = document.createElement("details");
@@ -198,6 +211,7 @@
       tarjeta.appendChild(detalle);
     }
 
+    // KWComment FUNCION: lee el README y el historial de la rama predeterminada.
     async function cargarProyecto(repo) {
       const rama = repo.default_branch || "main";
       const ramaURL = rama.split("/").map(encodeURIComponent).join("/");
@@ -216,6 +230,7 @@
       };
     }
 
+    // KWComment FUNCION: presenta nombre, estado, descripción, versión y documentación del proyecto.
     function crearTarjeta(proyecto) {
       const repo = proyecto.repo;
       const tarjeta = document.createElement("article");
@@ -269,6 +284,7 @@
       return tarjeta;
     }
 
+    // KWComment FUNCION: carga proyectos públicos y comunica el resultado o error de forma accesible.
     async function obtenerRepositorios() {
       const contenedor = document.getElementById("versiones");
       try {
@@ -299,6 +315,7 @@
       }
     }
 
+    // KWComment ARRANQUE: prepara el conversor y solicita la lista al terminar la carga del documento.
     document.addEventListener("DOMContentLoaded", function () {
       if (window.showdown) converter = crearConversor();
       obtenerRepositorios();
@@ -306,6 +323,7 @@
   </script>
 
   <hr />
+  <!-- KWComment INTERFAZ: enlaces institucionales y licencia. -->
   <footer>
     <p>
       <a href="https://github.com/KathWare" target="_blank">Ver perfil en GitHub</a> |
