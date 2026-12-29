@@ -17,7 +17,7 @@ Los marcadores @workspace-section existentes siguen delimitando los fragmentos d
 <style>/* KWComment: Los controles de servicios privados no aparecen en la demo. */ #wsConnectionsSettings,#wsDropboxSettings,#wsDropboxAppSettings,#wsSyncOptions,#wsSuggestImprovements,#configPanel a[href="#wsConnectionsSettingsTitle"]{display:none!important} #kwDemoNotice{padding:.6rem;border:1px solid currentColor;margin-block:.6rem} #kwDemoNotice a,#kwDemoNotice button{margin-inline-end:.5rem}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KathWare WorkSpace — 1.5.0 · revisión 34</title>
+<title>KathWare WorkSpace — Demo 1.5.0</title>
 <style>
 /* KWComment WS:ESTILO :root — Variables de tema, tipografía y colores compartidos. */
 :root { font-family: system-ui, sans-serif; color-scheme: light dark; }
@@ -2597,7 +2597,8 @@ async function initializeApp(){
   await recoverBackupHandle();
   await loadConfig();
   // KWComment: Precarga exclusivamente en una instalación nueva de la demo.
-  const kwSeed=!appConfig.engine?.definitions;
+  const kwSeedMarker=await new Promise((resolve,reject)=>{const r=configStore().get("kwDemoSeeded");r.onsuccess=()=>resolve(r.result?.value);r.onerror=()=>reject(r.error)});
+  const kwSeed=!kwSeedMarker && !(await getAll()).length;
   const kwExample=JSON.parse(document.getElementById("kwDemoData").textContent);
   if(kwSeed){appConfig.engine.definitions=wsClone(kwExample.definitions);appConfig.startupView="template:"+kwExample.records[0].templateId;appConfig.workspaceProfile="enterprise";}
   const legacyRows = !appConfig.engine?.definitions ? await getAll() : [];
@@ -2628,6 +2629,7 @@ async function initializeApp(){
   migrateDefinitionConfig(legacyData);
   syncDefinitionAdapters(appConfig);
   if(kwSeed){await wsTransaction(kwExample.records,appConfig,[]); }else await persistConfig();
+  if(!kwSeedMarker)await new Promise((resolve,reject)=>{const tx=db.transaction("config","readwrite");tx.objectStore("config").put({key:"kwDemoSeeded",value:true});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
  initializeAppearance();updateNotificationSettings();
    // KWComment The legacy task migrations only apply to an installation with old records,
    // KWComment never to a new or declarative workspace.
@@ -12146,7 +12148,7 @@ globalThis.wsSyncMerge=(()=>{
       await write("workspaceStorageMode",storageMode);await write("workspaceSyncSettings",{destination,automatic:auto.checked});
       dirty=(await read("dropboxDirty"))!==false;
       const at=await read("dropboxLastSyncAt");lastSyncAt=at||null;
-      setStatus(at?"Última sincronización: "+formatBackupDateTime(at)+(dirty?". Cambios pendientes.":"."):"Conectá Dropbox desde Configuración para sincronizar.");
+      setStatus(at?"Última sincronización: "+formatBackupDateTime(at)+(dirty?". Cambios pendientes.":"."):"Modo demo: solo backup local.");
       localReadyResolve();
       document.dispatchEvent(new Event("ws-storage-change"));
       const savedKey=await read("dropboxPublicAppKey");if(savedKey&&!key.value)key.value=savedKey;
