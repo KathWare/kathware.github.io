@@ -1,0 +1,380 @@
+{
+  "format": "kathware-workspace",
+  "schemaVersion": 2,
+  "workspaceVersion": "1.4.0-rc.8-rev28",
+  "definitions": {
+    "format": "kathware-definitions",
+    "schemaVersion": 1,
+    "records": [
+      {
+        "uid": "type-element",
+        "type": "recordType",
+        "title": "Elemento",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "element"
+        }
+      },
+      {
+        "uid": "type-template",
+        "type": "recordType",
+        "title": "Plantilla",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "template"
+        }
+      },
+      {
+        "uid": "type-classification",
+        "type": "recordType",
+        "title": "Clasificación",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "classification"
+        }
+      },
+      {
+        "uid": "type-rule",
+        "type": "recordType",
+        "title": "Regla",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "rule"
+        }
+      },
+      {
+        "uid": "type-fieldType",
+        "type": "recordType",
+        "title": "Tipo de campo",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "fieldType"
+        }
+      },
+      {
+        "uid": "field-text",
+        "type": "fieldType",
+        "title": "Texto",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "text"
+        }
+      },
+      {
+        "uid": "field-textarea",
+        "type": "fieldType",
+        "title": "Texto largo",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "textarea"
+        }
+      },
+      {
+        "uid": "field-markdown",
+        "type": "fieldType",
+        "title": "Markdown",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "markdown"
+        }
+      },
+      {
+        "uid": "field-number",
+        "type": "fieldType",
+        "title": "Número",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "number"
+        }
+      },
+      {
+        "uid": "field-checkbox",
+        "type": "fieldType",
+        "title": "Casilla",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "checkbox"
+        }
+      },
+      {
+        "uid": "field-date",
+        "type": "fieldType",
+        "title": "Fecha",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "date"
+        }
+      },
+      {
+        "uid": "field-datetime",
+        "type": "fieldType",
+        "title": "Fecha y hora",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "datetime"
+        }
+      },
+      {
+        "uid": "field-classification",
+        "type": "fieldType",
+        "title": "Clasificación simple",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "classification"
+        }
+      },
+      {
+        "uid": "field-multiselect",
+        "type": "fieldType",
+        "title": "Clasificación múltiple",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "multiselect"
+        }
+      },
+      {
+        "uid": "field-reference",
+        "type": "fieldType",
+        "title": "Relación",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "reference"
+        }
+      },
+      {
+        "uid": "field-json",
+        "type": "fieldType",
+        "title": "JSON",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "json"
+        }
+      },
+      {
+        "uid": "type-field",
+        "type": "recordType",
+        "title": "Campo",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "field"
+        }
+      },
+      {
+        "uid": "field-url",
+        "type": "fieldType",
+        "title": "URL",
+        "description": "Enlace web HTTP o HTTPS",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "url"
+        }
+      },
+      {
+        "uid": "template-collection-demo",
+        "type": "template",
+        "title": "Colección de ejemplo",
+        "description": "Plantilla ficticia para probar el motor",
+        "data": {
+          "templateId": "collection-demo",
+          "fields": [
+            {
+              "key": "title",
+              "type": "text",
+              "label": "Título",
+              "required": true
+            },
+            {
+              "key": "description",
+              "type": "textarea",
+              "label": "Descripción"
+            },
+            {
+              "key": "catalogued",
+              "type": "checkbox",
+              "label": "Catalogado",
+              "default": false
+            }
+          ],
+          "services": []
+        }
+      },
+      {
+        "uid": "rule-catalogue-demo",
+        "type": "rule",
+        "title": "Marcar como catalogado",
+        "data": {
+          "enabled": true,
+          "templates": [
+            "collection-demo"
+          ],
+          "triggers": [
+            "manual"
+          ],
+          "order": 100,
+          "parameters": {},
+          "condition": true,
+          "actions": [
+            {
+              "type": "setField",
+              "field": "catalogued",
+              "value": true
+            }
+          ],
+          "dependencies": []
+        }
+      }
+    ],
+    "operations": [
+      "and",
+      "or",
+      "not",
+      "if",
+      "equals",
+      "notEquals",
+      "greaterThan",
+      "greaterThanOrEqual",
+      "lessThan",
+      "lessThanOrEqual",
+      "between",
+      "contains",
+      "notContains",
+      "startsWith",
+      "endsWith",
+      "isEmpty",
+      "isNotEmpty",
+      "exists",
+      "in",
+      "notIn",
+      "changed",
+      "add",
+      "subtract",
+      "multiply",
+      "divide",
+      "modulo",
+      "floor",
+      "ceil",
+      "round",
+      "abs",
+      "min",
+      "max",
+      "sum",
+      "average",
+      "count",
+      "concat",
+      "trim",
+      "lower",
+      "upper",
+      "split",
+      "join",
+      "replace",
+      "removeSuffix",
+      "coalesce",
+      "toNumber",
+      "toString",
+      "toBoolean",
+      "get",
+      "objectKeys",
+      "unique",
+      "sort",
+      "map",
+      "filter",
+      "groupBy",
+      "query",
+      "addDays",
+      "addMonths",
+      "dateDiff",
+      "datePart",
+      "formatDate",
+      "startOf",
+      "endOf"
+    ]
+  },
+  "records": [
+    {
+      "id": "demo-1",
+      "uid": "demo-1",
+      "type": "element",
+      "templateId": "collection-demo",
+      "title": "Muestra alfa",
+      "description": "Dato ficticio",
+      "catalogued": false,
+      "related": [],
+      "parentId": null
+    },
+    {
+      "id": "demo-2",
+      "uid": "demo-2",
+      "type": "element",
+      "templateId": "collection-demo",
+      "title": "Muestra beta",
+      "description": "Dato ficticio",
+      "catalogued": false,
+      "related": [],
+      "parentId": null
+    },
+    {
+      "id": "demo-3",
+      "uid": "demo-3",
+      "type": "element",
+      "templateId": "collection-demo",
+      "title": "Muestra gamma",
+      "description": "Dato ficticio",
+      "catalogued": false,
+      "related": [],
+      "parentId": null
+    }
+  ]
+}
