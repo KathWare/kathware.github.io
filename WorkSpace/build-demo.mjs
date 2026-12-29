@@ -25,11 +25,13 @@ export function buildDemo(source, example){
   replaceOnce('<script type="application/json" id="wsDefinitions">','<script type="application/json" id="kwDemoData">'+demoJson+'</script>\n<script type="application/json" id="wsDefinitions">');
   replaceOnce("  await loadConfig();\n  const legacyRows",`  await loadConfig();
   // KWComment: Precarga exclusivamente en una instalación nueva de la demo.
-  const kwSeed=!appConfig.engine?.definitions;
+  const kwSeedMarker=await new Promise((resolve,reject)=>{const r=configStore().get("kwDemoSeeded");r.onsuccess=()=>resolve(r.result?.value);r.onerror=()=>reject(r.error)});
+  const kwSeed=!kwSeedMarker && !(await getAll()).length;
   const kwExample=JSON.parse(document.getElementById("kwDemoData").textContent);
   if(kwSeed){appConfig.engine.definitions=wsClone(kwExample.definitions);appConfig.startupView="template:"+kwExample.records[0].templateId;appConfig.workspaceProfile="enterprise";}
   const legacyRows`);
   replaceOnce("  await persistConfig();\n initializeAppearance();",`  if(kwSeed){await wsTransaction(kwExample.records,appConfig,[]); }else await persistConfig();
+  if(!kwSeedMarker)await new Promise((resolve,reject)=>{const tx=db.transaction("config","readwrite");tx.objectStore("config").put({key:"kwDemoSeeded",value:true});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
  initializeAppearance();`);
   replaceOnce('  function openComposer(from, importMode=false, scope="schema", command=null) {','  function openComposer(from, importMode=false, scope="schema", command=null) {\n    // KWComment: En la demo no se abre un diálogo que pueda guardar claves.\n    announce("La IA se prueba en la app completa. En esta demo no se envían datos.","app");return;');
   replaceOnce('const storage=wsSelect([["local","Local (archivo JSON)"],["dropbox","Dropbox"],["both","Local y Dropbox"]],"local");','const storage=wsSelect([["local","Local (archivo JSON)"]],"local");');
@@ -51,6 +53,8 @@ document.getElementById("kwDemoReset").addEventListener("click",async()=>{
 // KWComment: El enlace a la sección de IA desactivada se omite de la navegación.
 for(const link of document.querySelectorAll("#configPanel nav a"))if(link.textContent==="APIs de IA")link.parentElement.hidden=true;
 </script></body>\n</html>`);
+  h=h.replace(/<title>[^<]*<\/title>/,`<title>KathWare WorkSpace — Demo ${version}</title>`);
+  h=h.split("Conectá Dropbox desde Configuración para sincronizar.").join("Modo demo: solo backup local.");
   if(!h.includes('id="kwDemoNotice"'))throw Error("No se insertó la bienvenida");
   return h;
 }
